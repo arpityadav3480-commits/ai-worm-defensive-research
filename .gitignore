@@ -1,0 +1,23 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Python (if any helper scripts are added later)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Video working files (keep the repo lightweight; publish via Drive/YouTube link)
+*.mp4
+*.mov
+*.avi
+
+# Local scratch / evidence raw captures (commit curated evidence only)
+*.tmp
+*.log.raw
+scratch/

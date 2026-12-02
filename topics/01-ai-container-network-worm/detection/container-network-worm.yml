@@ -1,0 +1,38 @@
+title: Service Account Enumerates Secrets Then Creates Pod (Container Worm Loop)
+id: a1f1c0de-0001-4a01-9b00-task3topic1
+status: experimental
+description: >
+  Detects a Kubernetes service-account identity reading/listing secrets and
+  then creating or exec'ing into a pod within a short window — the propagation
+  loop of a conceptual container-network worm. Workload identities rarely need
+  to both read secrets and schedule workloads.
+author: Arpit Yadav (Intern 2415)
+references:
+  - https://attack.mitre.org/techniques/T1613/
+  - https://attack.mitre.org/techniques/T1610/
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  selection_secret:
+    verb:
+      - get
+      - list
+    objectRef.resource: secrets
+    user.username|startswith: 'system:serviceaccount:'
+  selection_create:
+    verb:
+      - create
+    objectRef.resource:
+      - pods
+      - pods/exec
+    user.username|startswith: 'system:serviceaccount:'
+  timeframe: 5m
+  condition: selection_secret and selection_create
+level: high
+falsepositives:
+  - Legitimate controllers/operators (e.g. CI, cert-managers) that both read secrets and create pods — allow-list their service accounts.
+tags:
+  - attack.lateral_movement
+  - attack.t1610
+  - attack.t1613

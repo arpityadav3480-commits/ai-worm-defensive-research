@@ -1,0 +1,27 @@
+title: Kerberoasting Pattern - Many RC4 Service Tickets From One Host (AD Worm Recon)
+id: a1f1c0de-0004-4a04-9b00-task3topic3
+status: experimental
+description: >
+  Detects a burst of Kerberos service-ticket requests (4769) using RC4
+  encryption from a single account/host — the service-account harvesting a
+  conceptual AD-aware worm would perform while ranking privileged targets.
+author: Arpit Yadav (Intern 2415)
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'   # RC4-HMAC
+  filter_machine:
+    ServiceName|endswith: '$'       # machine accounts are normal
+  timeframe: 10m
+  condition: selection and not filter_machine | count() by IpAddress > 15
+level: high
+falsepositives:
+  - Legacy applications that still request RC4 tickets in bulk — baseline and allow-list.
+tags:
+  - attack.credential_access
+  - attack.t1558.003

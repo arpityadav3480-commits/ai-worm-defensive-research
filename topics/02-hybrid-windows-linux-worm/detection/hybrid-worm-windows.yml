@@ -1,0 +1,32 @@
+title: Remote Logon Followed by Service/Task Creation (Hybrid Worm - Windows side)
+id: a1f1c0de-0002-4a02-9b00-task3topic2
+status: experimental
+description: >
+  Detects a network logon (4624 type 3) quickly followed by new service (7045)
+  or scheduled task (4698) creation from the same host — the Windows execution
+  path of a conceptual hybrid Windows/Linux worm.
+author: Arpit Yadav (Intern 2415)
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+  - https://attack.mitre.org/techniques/T1569/
+logsource:
+  product: windows
+  service: security
+detection:
+  logon:
+    EventID: 4624
+    LogonType: 3
+  persistence:
+    EventID:
+      - 7045   # new service
+      - 4698   # scheduled task created
+  timeframe: 10m
+  condition: logon and persistence
+level: high
+falsepositives:
+  - Software deployment tools (SCCM/Intune) and backup agents — allow-list their accounts/hosts.
+tags:
+  - attack.lateral_movement
+  - attack.t1021.002
+  - attack.execution
+  - attack.t1569

@@ -1,0 +1,32 @@
+title: Bulk AD Enumeration From Workstation (AD Worm Discovery)
+id: a1f1c0de-0005-4a05-9b00-task3topic3
+status: experimental
+description: >
+  Detects structured enumeration of AD users, groups, computers and trusts
+  from a non-admin workstation - the discovery stage of a conceptual
+  AD-aware worm. Uses Directory Service / Sysmon-for-AD style query logging.
+author: Arpit Yadav (Intern 2415)
+references:
+  - https://attack.mitre.org/techniques/T1087/002/
+  - https://attack.mitre.org/techniques/T1482/
+logsource:
+  product: windows
+  service: security
+detection:
+  ldap_query:
+    EventID: 1644             # LDAP query logging (when enabled)
+  recon_filters:
+    SearchFilter|contains:
+      - 'trustedDomain'
+      - 'servicePrincipalName'
+      - '(objectClass=computer)'
+      - 'Domain Admins'
+  timeframe: 15m
+  condition: ldap_query and recon_filters | count() by ClientIP > 20
+level: medium
+falsepositives:
+  - Directory management/inventory tools and security scanners - allow-list their hosts.
+tags:
+  - attack.discovery
+  - attack.t1087.002
+  - attack.t1482

@@ -1,0 +1,35 @@
+title: SSH Accepted Login Followed by New Persistence (Hybrid Worm - Linux side)
+id: a1f1c0de-0003-4a03-9b00-task3topic2
+status: experimental
+description: >
+  Detects an accepted SSH login quickly followed by creation of a cron entry,
+  systemd unit, or execution of a freshly-written file — the Linux execution
+  path of a conceptual hybrid Windows/Linux worm. Pair with the Windows-side
+  rule and correlate on the authenticating identity for the cross-OS signal.
+author: Arpit Yadav (Intern 2415)
+references:
+  - https://attack.mitre.org/techniques/T1021/004/
+  - https://attack.mitre.org/techniques/T1053/003/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  ssh_login:
+    type: USER_AUTH
+    res: success
+  persistence:
+    type: PATH
+    name|contains:
+      - '/etc/cron'
+      - '/etc/systemd/system/'
+      - '/var/spool/cron/'
+  timeframe: 10m
+  condition: ssh_login and persistence
+level: high
+falsepositives:
+  - Configuration management (Ansible/Puppet/Chef) runs — allow-list their accounts/hosts.
+tags:
+  - attack.lateral_movement
+  - attack.t1021.004
+  - attack.persistence
+  - attack.t1053.003
