@@ -1,0 +1,59 @@
+# Task 3 — Session Plan to Deadline (05 Dec 2026, 11:00 PM IST)
+
+Today: 02 Dec. Three working days. Six focused sessions + buffer. Each session is sized to finish in one sitting. **(You)** = work only you can do (your words, your lab, your accounts); **(with Claude)** = we do it together.
+
+Legend: ☐ to do · ◐ in progress · ☑ done
+
+---
+
+## Session 1 — Scaffold & git  ☑ DONE (02 Dec)
+- ☑ Repo scaffolded (26 files): README, ETHICS, docs, 4 topics with analysis/IoCs/mitigations/detection
+- ☑ `git init` + first commit on `main`
+
+## Session 2 — Finalise the research (02 Dec eve / 03 Dec AM) · (with Claude)
+Goal: all four `analysis.md` final and citation-backed; you can explain each in your own words.
+- ☐ Read all 4 `analysis.md`; tighten anything you don't fully understand
+- ☐ Add real citations to `docs/references.md` (ATT&CK pages, vendor write-ups, KEV/EPSS, CVE advisories)
+- ☐ Confirm each `[CONCEPTUAL]` label is honest and each grounding worm (WannaCry/NotPetya/Stuxnet/Conficker) is cited
+- ☐ Commit: `Finalise topic analysis + references`
+
+## Session 3 — Detection validation + evidence (03 Dec) · (with Claude)
+Goal: prove the Sigma/YARA rules fire, like the VM evidence in Task 2.
+- ☐ Create `evidence/` folder
+- ☐ Build small **sample log fixtures** (benign + the suspicious pattern) for each rule — K8s audit, Windows 4624/7045/4769, auditd, process-creation
+- ☐ Run YARA on a sample artifact; run each Sigma rule logic against its fixture; capture output into `evidence/`
+- ☐ Note false-positive tuning you observed
+- ☐ Commit: `Add detection test fixtures + evidence`
+
+## Session 4 — Technical report + slides (04 Dec) · (with Claude)
+Goal: Deliverable 3 done.
+- ☐ Expand `docs/technical-report.md` from the topic files (architecture, attack-chain, detection, mitigation, references)
+- ☐ Build slides in `slides/` (overview → worm loop → 4 topics → detection demo → mitigations → conclusion)
+- ☐ Commit: `Add technical report + presentation slides`
+
+## Session 5 — Video (04 Dec eve) · (You, Claude preps)
+Goal: Deliverable 2 recorded & uploaded.
+- ☐ Rehearse from `docs/video-script.md` (3–5 min, your voice)
+- ☐ Screen-record: README → worm loop → one ATT&CK table → one Sigma + one YARA rule → mitigations → ethics line
+- ☐ Upload (YouTube Unlisted / Loom / Drive), set link to "anyone with link can view"
+
+## Session 6 — Publish & submit (05 Dec AM) · (You, Claude assists)
+Goal: everything public and in the tracker.
+- ☐ Create public GitHub repo under `arpityadav3480-commits`; push `main`
+- ☐ Final README pass: paste video link, confirm all links work
+- ☐ Submit against **Intern ID 2415 only**: repo→Col F, video→Col G, report/docs→Col H
+- ☐ Commit + tag: `Final submission`
+
+## Buffer — 05 Dec daytime
+- ☐ Re-check every link opens in an incognito window (reviewers must access)
+- ☐ Confirm no functional malware / secrets committed (`git log`, `git ls-files`)
+
+---
+
+### Critical-path order (if time gets tight)
+1. Analysis + references (Session 2) — the report and video depend on it
+2. Report + slides (Session 4) — Column H
+3. Video (Session 5) — Column G
+4. Publish + submit (Session 6) — nothing counts until links are live and in the tracker
+
+Detection evidence (Session 3) raises the grade but the submission is valid without it — do it if time allows, skip last.
