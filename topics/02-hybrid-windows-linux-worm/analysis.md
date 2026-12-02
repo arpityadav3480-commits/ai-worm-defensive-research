@@ -36,3 +36,10 @@ OS fingerprinting + path selection is still **discovery + credential use + remot
 - Same account used for SMB logon on Windows and SSH logon on Linux minutes apart.
 - New service (Win) **and** new cron/systemd unit (Linux) created by a remote session in the same window.
 - Lateral tool transfer over both admin shares and scp.
+
+## 7. Grounding & sources
+
+- Real analogues: **Stuxnet** (multi-mechanism spread) and **NotPetya** (credential-theft + SMB lateral movement across a flat estate).
+- ATT&CK: [T1021.002 SMB](https://attack.mitre.org/techniques/T1021/002/), [T1021.004 SSH](https://attack.mitre.org/techniques/T1021/004/), [T1078](https://attack.mitre.org/techniques/T1078/), [T1570](https://attack.mitre.org/techniques/T1570/), [T1569](https://attack.mitre.org/techniques/T1569/), [T1053](https://attack.mitre.org/techniques/T1053/).
+- Telemetry: Windows 4624/7045/4698 (Sysmon/Security) + Linux auditd/sshd. Full list in [../../docs/references.md](../../docs/references.md).
+- **[CONCEPTUAL]**: cross-platform worms exist in the wild; the AI OS-fingerprint-and-choose layer is the hypothetical extension.

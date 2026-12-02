@@ -38,3 +38,10 @@ Ranking AD objects is still **LDAP queries + authentication + remote execution**
 - Bulk LDAP queries (users, groups, computers, trusts) from a normal workstation.
 - 4769 Kerberoast pattern (many service-ticket requests, RC4).
 - One account authenticating to many hosts in a widening fan-out.
+
+## 7. Grounding & sources
+
+- Real analogues: **Conficker** (account-targeting AD spread, lockout side-effects) and **NotPetya** (credential-based domain-wide movement).
+- ATT&CK: [T1087.002](https://attack.mitre.org/techniques/T1087/002/), [T1482 Domain Trust Discovery](https://attack.mitre.org/techniques/T1482/), [T1558.003 Kerberoasting](https://attack.mitre.org/techniques/T1558/003/) (Event 4769, RC4 `0x17`; mitigate with AES), [T1078](https://attack.mitre.org/techniques/T1078/), [T1550.003 Pass the Ticket](https://attack.mitre.org/techniques/T1550/003/).
+- Baselines: Microsoft AD security best practices, CIS Windows. Full list in [../../docs/references.md](../../docs/references.md).
+- **[CONCEPTUAL]**: AD-aware malware is real; AI ranking of AD objects to pick the next hop is the hypothetical extension.

@@ -39,3 +39,10 @@ Intelligent neighbour-ranking does **not** add a new primitive — it still must
 - Pod creation initiated by a pod (not a human/CI identity).
 - Container process accessing `/var/run/docker.sock`.
 - New outbound image pulls from pods that never pulled before.
+
+## 7. Grounding & sources
+
+- Real analogues: worms spreading via **exposed Docker APIs** and cloud cryptojacking campaigns (e.g. TeamTNT, cited on MITRE T1613).
+- ATT&CK: [T1613](https://attack.mitre.org/techniques/T1613/), [T1610](https://attack.mitre.org/techniques/T1610/), [T1611](https://attack.mitre.org/techniques/T1611/) (bind mount / privileged / `docker.sock` escape), [T1609](https://attack.mitre.org/techniques/T1609/), [T1552.001](https://attack.mitre.org/techniques/T1552/001/).
+- Hardening baselines: CIS Kubernetes & Docker Benchmarks. Full list in [../../docs/references.md](../../docs/references.md).
+- **[CONCEPTUAL]**: no known sample implements AI-driven neighbour ranking; the propagation primitives are real and public.

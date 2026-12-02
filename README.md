@@ -68,9 +68,9 @@ Every topic folder answers the same five defensive questions:
 
 | Topic | Analysis | IoCs | Detection rules | Mitigations |
 |---|---|---|---|---|
-| 1 Container-Network | scaffolded | scaffolded | scaffolded | scaffolded |
-| 2 Hybrid Win/Linux | scaffolded | scaffolded | scaffolded | scaffolded |
-| 3 Active-Directory | scaffolded | scaffolded | scaffolded | scaffolded |
-| 4 Vuln-Prioritizing | scaffolded | scaffolded | scaffolded | scaffolded |
+| 1 Container-Network | draft (cited) | draft | draft | draft |
+| 2 Hybrid Win/Linux | draft (cited) | draft | draft | draft |
+| 3 Active-Directory | draft (cited) | draft | draft | draft |
+| 4 Vuln-Prioritizing | draft (cited) | draft | draft | draft |
 
-_Each cell moves to **draft → reviewed → final** as work progresses._
+_Each cell moves to **scaffolded → draft → reviewed → final** as work progresses. Session 2 (02 Dec): analyses grounded with verified citations; detection rules pending validation (Session 3)._
