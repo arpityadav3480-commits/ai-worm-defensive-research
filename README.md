@@ -50,7 +50,7 @@ task 3/
 
 - [ ] **Column F — GitHub repo:** this repository, made public
 - [ ] **Column G — Video (3–5 min):** YouTube unlisted / Loom / Drive, reviewer-accessible — see [docs/video-script.md](docs/video-script.md)
-- [ ] **Column H — Technical documentation:** [docs/technical-report.md](docs/technical-report.md) + slides
+- [ ] **Column H — Technical documentation:** [docs/technical-report.md](docs/technical-report.md) + [slides](slides/slides.md) (export to PDF/PPTX)
 
 Submit against **Intern ID 2415** only. Deadline referenced: **05/12/2026, 11:00 PM IST** (final time to be confirmed by the Technical Review Team).
 

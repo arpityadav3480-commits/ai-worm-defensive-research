@@ -28,11 +28,12 @@ Goal: prove the Sigma/YARA rules are valid and usable, like the VM evidence in T
 - ☑ Committed
 - ☐ **(Optional, you)** run the rules against real logs from a lab SIEM if you have one — raises realism further
 
-## Session 4 — Technical report + slides (04 Dec) · (with Claude)
+## Session 4 — Technical report + slides  ☑ DONE (02 Dec) · (with Claude)
 Goal: Deliverable 3 done.
-- ☐ Expand `docs/technical-report.md` from the topic files (architecture, attack-chain, detection, mitigation, references)
-- ☐ Build slides in `slides/` (overview → worm loop → 4 topics → detection demo → mitigations → conclusion)
-- ☐ Commit: `Add technical report + presentation slides`
+- ☑ Expanded `docs/technical-report.md` into full prose (8 sections + 2 appendices)
+- ☑ Built `slides/slides.md` (15-slide Marp deck) + render guide
+- ☑ Committed
+- ☐ **(You)** read the report once; export slides to PDF/PPTX for the video (Marp CLI or VS Code extension)
 
 ## Session 5 — Video (04 Dec eve) · (You, Claude preps)
 Goal: Deliverable 2 recorded & uploaded.
