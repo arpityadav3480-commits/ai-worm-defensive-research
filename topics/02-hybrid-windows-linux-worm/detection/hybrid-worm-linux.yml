@@ -1,35 +1,70 @@
-title: SSH Accepted Login Followed by New Persistence (Hybrid Worm - Linux side)
-id: a1f1c0de-0003-4a03-9b00-task3topic2
+# Hybrid worm - Linux execution path (Sigma temporal correlation).
+# Accepted SSH login then new persistence (cron/systemd) within 10 minutes.
+title: SSH Accepted Login
+name: linux_ssh_login
+id: 25e430f5-a5d3-4fd1-81ce-b360aa82ad69
 status: experimental
-description: >
-  Detects an accepted SSH login quickly followed by creation of a cron entry,
-  systemd unit, or execution of a freshly-written file — the Linux execution
-  path of a conceptual hybrid Windows/Linux worm. Pair with the Windows-side
-  rule and correlate on the authenticating identity for the cross-OS signal.
+description: A successful (accepted) SSH authentication on a Linux host.
 author: Arpit Yadav (Intern 2415)
 references:
   - https://attack.mitre.org/techniques/T1021/004/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    type: USER_AUTH
+    res: success
+  condition: selection
+tags:
+  - attack.lateral-movement
+  - attack.t1021.004
+---
+title: New Cron or Systemd Persistence Written
+name: linux_persistence_written
+id: 4d1b2e9f-7c63-4a4d-8eb2-3f4a5b6c7d82
+status: experimental
+description: A new cron entry or systemd unit is written on a Linux host.
+author: Arpit Yadav (Intern 2415)
+references:
   - https://attack.mitre.org/techniques/T1053/003/
 logsource:
   product: linux
   service: auditd
 detection:
-  ssh_login:
-    type: USER_AUTH
-    res: success
-  persistence:
+  selection:
     type: PATH
     name|contains:
       - '/etc/cron'
       - '/etc/systemd/system/'
       - '/var/spool/cron/'
-  timeframe: 10m
-  condition: ssh_login and persistence
+  condition: selection
+tags:
+  - attack.persistence
+  - attack.t1053.003
+---
+title: Hybrid Worm Linux Path (SSH Login Then Persistence)
+id: 5e2c3f0a-8d74-4b5e-9fc3-4a5b6c7d8e93
+status: experimental
+description: >
+  Temporal correlation: an accepted SSH login followed within 10 minutes by new
+  cron/systemd persistence on the same host - the Linux execution path of a
+  conceptual hybrid Windows/Linux worm. Correlate the account with the
+  Windows-side rule for the cross-OS signal.
+author: Arpit Yadav (Intern 2415)
+correlation:
+  type: temporal
+  rules:
+    - linux_ssh_login
+    - linux_persistence_written
+  group-by:
+    - host
+  timespan: 10m
 level: high
 falsepositives:
-  - Configuration management (Ansible/Puppet/Chef) runs — allow-list their accounts/hosts.
+  - Configuration management (Ansible/Puppet/Chef) - allow-list their accounts/hosts.
 tags:
-  - attack.lateral_movement
+  - attack.lateral-movement
   - attack.t1021.004
   - attack.persistence
   - attack.t1053.003

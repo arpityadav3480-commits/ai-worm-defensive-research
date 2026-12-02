@@ -1,0 +1,6 @@
+YARA rule: container-network-worm.yar
+compiled: OK
+benign_entrypoint.sh    -> no match (expected clean)
+suspicious_artifact.txt -> MATCH Conceptual_Container_Network_Worm_Traits
+
+RESULT: PASS (fires on test artifact only)

@@ -1,0 +1,5 @@
+Tool versions (captured 2026-12-02T03:12Z)
+python   : Python 3.13.15
+yara-py  : 4.5.4
+sigma-cli: 4.1.0 (online pypi.org: 4.1.0)
+os       : Windows 11 (git-bash)

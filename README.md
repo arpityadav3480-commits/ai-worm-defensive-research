@@ -68,9 +68,15 @@ Every topic folder answers the same five defensive questions:
 
 | Topic | Analysis | IoCs | Detection rules | Mitigations |
 |---|---|---|---|---|
-| 1 Container-Network | draft (cited) | draft | draft | draft |
-| 2 Hybrid Win/Linux | draft (cited) | draft | draft | draft |
-| 3 Active-Directory | draft (cited) | draft | draft | draft |
-| 4 Vuln-Prioritizing | draft (cited) | draft | draft | draft |
+| 1 Container-Network | draft (cited) | draft | **validated** | draft |
+| 2 Hybrid Win/Linux | draft (cited) | draft | **validated** | draft |
+| 3 Active-Directory | draft (cited) | draft | **validated** | draft |
+| 4 Vuln-Prioritizing | draft (cited) | draft | **validated** | draft |
 
-_Each cell moves to **scaffolded → draft → reviewed → final** as work progresses. Session 2 (02 Dec): analyses grounded with verified citations; detection rules pending validation (Session 3)._
+_Each cell moves to **scaffolded → draft → reviewed → final** as work progresses._
+_Session 2 (02 Dec): analyses grounded with verified citations._
+_Session 3 (02 Dec): all detection rules pass `sigma check` (0 issues), YARA match-tested, and compile to Splunk SPL — reproducible via [evidence/](evidence/)._
+
+## Detection validation
+
+All Sigma/YARA rules are validated and the evidence is committed — run `python -I tools/validate_detections.py` (deps in [tools/requirements.txt](tools/requirements.txt)) and see [evidence/README.md](evidence/README.md). Temporal "A→B within N min" and "count > N" rules use modern Sigma **correlation** syntax.

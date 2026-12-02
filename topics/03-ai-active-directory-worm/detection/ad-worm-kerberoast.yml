@@ -1,10 +1,12 @@
-title: Kerberoasting Pattern - Many RC4 Service Tickets From One Host (AD Worm Recon)
-id: a1f1c0de-0004-4a04-9b00-task3topic3
+# AD worm Kerberoast recon (Sigma event_count correlation).
+# Many RC4 service-ticket requests (4769) from one source in a short window.
+title: RC4 Kerberos Service Ticket Request
+name: kerberos_rc4_tgs
+id: 2295b1b4-89e7-4c07-868c-2552f272a224
 status: experimental
 description: >
-  Detects a burst of Kerberos service-ticket requests (4769) using RC4
-  encryption from a single account/host — the service-account harvesting a
-  conceptual AD-aware worm would perform while ranking privileged targets.
+  A Kerberos service-ticket request (4769) using RC4 (type 0x17). Legitimate in
+  legacy environments but the base signal for Kerberoasting.
 author: Arpit Yadav (Intern 2415)
 references:
   - https://attack.mitre.org/techniques/T1558/003/
@@ -14,14 +16,34 @@ logsource:
 detection:
   selection:
     EventID: 4769
-    TicketEncryptionType: '0x17'   # RC4-HMAC
+    TicketEncryptionType: '0x17'
   filter_machine:
-    ServiceName|endswith: '$'       # machine accounts are normal
-  timeframe: 10m
-  condition: selection and not filter_machine | count() by IpAddress > 15
+    ServiceName|endswith: '$'
+  condition: selection and not filter_machine
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+---
+title: Kerberoasting Pattern (Many RC4 Service Tickets From One Host)
+id: 6f3d4a1b-9e85-4c6f-8ad4-5b6c7d8e9f04
+status: experimental
+description: >
+  Event-count correlation: more than 15 RC4 service-ticket requests from one
+  source within 10 minutes - the service-account harvesting a conceptual
+  AD-aware worm performs while ranking privileged targets.
+author: Arpit Yadav (Intern 2415)
+correlation:
+  type: event_count
+  rules:
+    - kerberos_rc4_tgs
+  group-by:
+    - IpAddress
+  timespan: 10m
+  condition:
+    gte: 15
 level: high
 falsepositives:
-  - Legacy applications that still request RC4 tickets in bulk — baseline and allow-list.
+  - Legacy apps that request RC4 tickets in bulk - baseline and allow-list.
 tags:
-  - attack.credential_access
+  - attack.credential-access
   - attack.t1558.003

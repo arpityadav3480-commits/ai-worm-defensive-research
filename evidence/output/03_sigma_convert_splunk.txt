@@ -1,0 +1,44 @@
+### topics\01-ai-container-network-worm\detection\container-network-worm.yml
+OK
+| multisearch
+[ search (verb IN ("get", "list")) objectRef.resource="secrets" user.username="system:serviceaccount:*" | eval event_type="k8s_sa_reads_secrets" ]
+[ search verb="create" (objectRef.resource IN ("pods", "pods/exec")) user.username="system:serviceaccount:*" | eval event_type="k8s_sa_creates_pod" ]
+| bin _time span=5m
+| stats dc(event_type) as event_type_count by _time user.username
+| search event_type_count >= 2
+
+### topics\02-hybrid-windows-linux-worm\detection\hybrid-worm-linux.yml
+OK
+| multisearch
+[ search type="USER_AUTH" res="success" | eval event_type="linux_ssh_login" ]
+[ search type="PATH" (name IN ("*/etc/cron*", "*/etc/systemd/system/*", "*/var/spool/cron/*")) | eval event_type="linux_persistence_written" ]
+| bin _time span=10m
+| stats dc(event_type) as event_type_count by _time host
+| search event_type_count >= 2
+
+### topics\02-hybrid-windows-linux-worm\detection\hybrid-worm-windows.yml
+OK
+| multisearch
+[ search EventID=4624 LogonType=3 | eval event_type="win_network_logon" ]
+[ search EventID IN (7045, 4698) | eval event_type="win_persistence_created" ]
+| bin _time span=10m
+| stats dc(event_type) as event_type_count by _time Computer
+| search event_type_count >= 2
+
+### topics\03-ai-active-directory-worm\detection\ad-worm-kerberoast.yml
+OK
+EventID=4769 TicketEncryptionType="0x17" NOT ServiceName="*$"
+| bin _time span=10m
+| stats count as event_count by _time IpAddress
+| search event_count >= 15
+
+### topics\03-ai-active-directory-worm\detection\ad-worm-ldap-recon.yml
+OK
+EventID=1644 (SearchFilter IN ("*trustedDomain*", "*servicePrincipalName*", "*(objectClass=computer)*", "*Domain Admins*"))
+| bin _time span=15m
+| stats count as event_count by _time ClientIP
+| search event_count >= 20
+
+### topics\04-ai-vulnerability-prioritizing-worm\detection\vuln-prioritizing-worm.yml
+OK
+(ParentImage IN ("*\\w3wp.exe", "*\\httpd.exe", "*/httpd", "*/nginx", "*\\tomcat*.exe", "*/java")) (Image IN ("*\\cmd.exe", "*\\powershell.exe", "*/bin/sh", "*/bin/bash", "*\\curl.exe", "*/curl", "*/wget"))

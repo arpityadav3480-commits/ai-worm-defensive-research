@@ -1,0 +1,17 @@
+=== TEST FIXTURE — NOT MALWARE — NON-FUNCTIONAL ===
+This file exists only to test the Topic-1 YARA rule. It contains the INDICATOR
+STRINGS a container-network worm artifact would reference, as plain inert text.
+It does nothing when run and cannot execute — it is a detection test case only.
+
+Strings a propagation artifact would combine (why the rule flags the combination):
+  token path  : /var/run/secrets/kubernetes.io/serviceaccount/token
+  docker sock : /var/run/docker.sock
+  api recon   : /api/v1/namespaces
+  rbac recon  : selfsubjectaccessreviews
+  scheduling  : create pod
+  escape hint : hostPath
+
+A benign application would not reference token theft + orchestrator API + pod
+scheduling together. The YARA rule requires strings from several of those
+groups at once, which is what separates this test case from a normal file.
+=== END TEST FIXTURE ===

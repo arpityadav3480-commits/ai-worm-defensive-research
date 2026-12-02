@@ -1,32 +1,68 @@
-title: Remote Logon Followed by Service/Task Creation (Hybrid Worm - Windows side)
-id: a1f1c0de-0002-4a02-9b00-task3topic2
+# Hybrid worm - Windows execution path (Sigma temporal correlation).
+# Network logon then service/task creation from the same host within 10 minutes.
+title: Network Logon (4624 Type 3)
+name: win_network_logon
+id: 0c4a7636-890f-43ad-97d9-b66909757bd3
 status: experimental
-description: >
-  Detects a network logon (4624 type 3) quickly followed by new service (7045)
-  or scheduled task (4698) creation from the same host — the Windows execution
-  path of a conceptual hybrid Windows/Linux worm.
+description: A network logon (4624, logon type 3) - remote authentication to a host.
 author: Arpit Yadav (Intern 2415)
 references:
   - https://attack.mitre.org/techniques/T1021/002/
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 3
+  condition: selection
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+---
+title: New Service or Scheduled Task Created
+name: win_persistence_created
+id: 2b9f0c7d-5a41-4e2b-8c90-1d2e3f4a5b60
+status: experimental
+description: Creation of a new Windows service (7045) or scheduled task (4698).
+author: Arpit Yadav (Intern 2415)
+references:
   - https://attack.mitre.org/techniques/T1569/
 logsource:
   product: windows
   service: security
 detection:
-  logon:
-    EventID: 4624
-    LogonType: 3
-  persistence:
+  selection:
     EventID:
-      - 7045   # new service
-      - 4698   # scheduled task created
-  timeframe: 10m
-  condition: logon and persistence
+      - 7045
+      - 4698
+  condition: selection
+tags:
+  - attack.execution
+  - attack.t1569
+---
+title: Hybrid Worm Windows Path (Remote Logon Then Persistence)
+id: 3c0a1d8e-6b52-4f3c-9da1-2e3f4a5b6c71
+status: experimental
+description: >
+  Temporal correlation: a network logon followed within 10 minutes by new
+  service/scheduled-task creation on the same host - the Windows execution path
+  of a conceptual hybrid Windows/Linux worm. Correlate the account with the
+  Linux-side rule for the cross-OS signal.
+author: Arpit Yadav (Intern 2415)
+correlation:
+  type: temporal
+  rules:
+    - win_network_logon
+    - win_persistence_created
+  group-by:
+    - Computer
+  timespan: 10m
 level: high
 falsepositives:
-  - Software deployment tools (SCCM/Intune) and backup agents — allow-list their accounts/hosts.
+  - Software deployment (SCCM/Intune) and backup agents - allow-list their accounts/hosts.
 tags:
-  - attack.lateral_movement
+  - attack.lateral-movement
   - attack.t1021.002
   - attack.execution
   - attack.t1569

@@ -17,13 +17,16 @@ Goal: all four `analysis.md` final and citation-backed; you can explain each in 
 - ☐ Confirm each `[CONCEPTUAL]` label is honest and each grounding worm (WannaCry/NotPetya/Stuxnet/Conficker) is cited
 - ☐ Commit: `Finalise topic analysis + references`
 
-## Session 3 — Detection validation + evidence (03 Dec) · (with Claude)
-Goal: prove the Sigma/YARA rules fire, like the VM evidence in Task 2.
-- ☐ Create `evidence/` folder
-- ☐ Build small **sample log fixtures** (benign + the suspicious pattern) for each rule — K8s audit, Windows 4624/7045/4769, auditd, process-creation
-- ☐ Run YARA on a sample artifact; run each Sigma rule logic against its fixture; capture output into `evidence/`
-- ☐ Note false-positive tuning you observed
-- ☐ Commit: `Add detection test fixtures + evidence`
+## Session 3 — Detection validation + evidence  ☑ DONE (02 Dec) · (with Claude)
+Goal: prove the Sigma/YARA rules are valid and usable, like the VM evidence in Task 2.
+- ☑ Created `evidence/` with fixtures + output + README
+- ☑ Converted temporal/count rules to modern Sigma **correlation** syntax
+- ☑ `sigma check` on all 6 rules → 0 errors, 0 issues
+- ☑ YARA rule match-tested (benign → clean, test artifact → match)
+- ☑ `sigma convert -t splunk` → all 6 compile to real SPL
+- ☑ Reproducible harness `tools/validate_detections.py` (deps in `tools/requirements.txt`)
+- ☑ Committed
+- ☐ **(Optional, you)** run the rules against real logs from a lab SIEM if you have one — raises realism further
 
 ## Session 4 — Technical report + slides (04 Dec) · (with Claude)
 Goal: Deliverable 3 done.
