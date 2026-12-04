@@ -1,6 +1,7 @@
 # OS / editor
 Thumbs.db
 Desktop.ini
+~$*
 .DS_Store
 *.swp
 .vscode/
@@ -16,6 +17,7 @@ venv/
 *.mp4
 *.mov
 *.avi
+video/
 
 # Local scratch / evidence raw captures (commit curated evidence only)
 *.tmp
