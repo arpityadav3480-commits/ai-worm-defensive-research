@@ -31,7 +31,7 @@ Goal: prove the Sigma/YARA rules are valid and usable, like the VM evidence in T
 ## Session 4 — Technical report + slides  ☑ DONE (02 Dec) · (with Claude)
 Goal: Deliverable 3 done.
 - ☑ Expanded `docs/technical-report.md` into full prose (8 sections + 2 appendices)
-- ☑ Built `slides/slides.md` (15-slide Marp deck) + render guide
+- ☑ Built `slides/slides.md` (13-slide Marp deck) + render guide
 - ☑ Committed
 - ☐ **(You)** read the report once; export slides to PDF/PPTX for the video (Marp CLI or VS Code extension)
 

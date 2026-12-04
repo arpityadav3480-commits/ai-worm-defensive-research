@@ -1,6 +1,6 @@
 # Presentation Slides
 
-[slides.md](slides.md) is a **Marp** Markdown deck (15 slides) covering all four topics, the detection demo, and conclusions — the presentation half of Deliverable 3.
+[slides.md](slides.md) is a **Marp** Markdown deck (13 slides) covering all four topics, the detection demo, and conclusions — the presentation half of Deliverable 3.
 
 ## Render to PDF or PowerPoint
 
