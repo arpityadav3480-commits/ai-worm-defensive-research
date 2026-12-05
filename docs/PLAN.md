@@ -35,22 +35,22 @@ Goal: Deliverable 3 done.
 - ☑ Committed
 - ☐ **(You)** read the report once; export slides to PDF/PPTX for the video (Marp CLI or VS Code extension)
 
-## Session 5 — Video (04 Dec eve) · (You, Claude preps)
+## Session 5 — Video  ☑ DONE (05 Dec) · (You, Claude preps)
 Goal: Deliverable 2 recorded & uploaded.
-- ☐ Rehearse from `docs/video-script.md` (3–5 min, your voice)
-- ☐ Screen-record: README → worm loop → one ATT&CK table → one Sigma + one YARA rule → mitigations → ethics line
-- ☐ Upload (YouTube Unlisted / Loom / Drive), set link to "anyone with link can view"
+- ☑ Rehearse from `docs/video-script.md` (3–5 min, your voice)
+- ☑ Screen-record: README → worm loop → one ATT&CK table → one Sigma + one YARA rule → mitigations → ethics line
+- ☑ Upload (YouTube Unlisted / Loom / Drive), set link to "anyone with link can view"
 
-## Session 6 — Publish & submit (05 Dec AM) · (You, Claude assists)
+## Session 6 — Publish & submit  ☑ DONE (05 Dec) · (You, Claude assists)
 Goal: everything public and in the tracker.
-- ☐ Create public GitHub repo under `arpityadav3480-commits`; push `main`
-- ☐ Final README pass: paste video link, confirm all links work
-- ☐ Submit against **Intern ID 2415 only**: repo→Col F, video→Col G, report/docs→Col H
-- ☐ Commit + tag: `Final submission`
+- ☑ Create public GitHub repo under `arpityadav3480-commits`; push `main`
+- ☑ Final README pass: paste video link, confirm all links work
+- ☑ Submit against **Intern ID 2415 only**: repo→Col F, video→Col G, report/docs→Col H
+- ☑ Commit + tag: `Final submission`
 
 ## Buffer — 05 Dec daytime
-- ☐ Re-check every link opens in an incognito window (reviewers must access)
-- ☐ Confirm no functional malware / secrets committed (`git log`, `git ls-files`)
+- ☑ Re-check every link opens in an incognito window (reviewers must access)
+- ☑ Confirm no functional malware / secrets committed (`git log`, `git ls-files`)
 
 ---
 

@@ -48,9 +48,9 @@ task 3/
 
 ## Deliverables checklist (submission tracker columns)
 
-- [ ] **Column F — GitHub repo:** this repository, made public
-- [ ] **Column G — Video (3–5 min):** YouTube unlisted / Loom / Drive, reviewer-accessible — see [docs/video-script.md](docs/video-script.md)
-- [ ] **Column H — Technical documentation:** [docs/technical-report.md](docs/technical-report.md) + [slides](slides/slides.md) (export to PDF/PPTX)
+- [x] **Column F — GitHub repo:** this repository (public)
+- [x] **Column G — Video walkthrough (4:53):** [Watch on Google Drive](https://drive.google.com/file/d/1q45MSTxxnBFAGjO39_5qJBCvpm8JgDrV/view?usp=sharing)
+- [x] **Column H — Technical documentation:** [docs/technical-report.md](docs/technical-report.md) + slides ([PDF](slides/slides.pdf) · [PPTX](slides/slides.pptx) · [Marp source](slides/slides.md))
 
 Submit against **Intern ID 2415** only. Deadline referenced: **05/12/2026, 11:00 PM IST** (final time to be confirmed by the Technical Review Team).
 
@@ -68,14 +68,15 @@ Every topic folder answers the same five defensive questions:
 
 | Topic | Analysis | IoCs | Detection rules | Mitigations |
 |---|---|---|---|---|
-| 1 Container-Network | draft (cited) | draft | **validated** | draft |
-| 2 Hybrid Win/Linux | draft (cited) | draft | **validated** | draft |
-| 3 Active-Directory | draft (cited) | draft | **validated** | draft |
-| 4 Vuln-Prioritizing | draft (cited) | draft | **validated** | draft |
+| 1 Container-Network | final (cited) | final | **validated** | final |
+| 2 Hybrid Win/Linux | final (cited) | final | **validated** | final |
+| 3 Active-Directory | final (cited) | final | **validated** | final |
+| 4 Vuln-Prioritizing | final (cited) | final | **validated** | final |
 
 _Each cell moves to **scaffolded → draft → reviewed → final** as work progresses._
 _Session 2 (02 Dec): analyses grounded with verified citations._
 _Session 3 (02 Dec): all detection rules pass `sigma check` (0 issues), YARA match-tested, and compile to Splunk SPL — reproducible via [evidence/](evidence/)._
+_Session 4–6 (02–05 Dec): technical report, slide deck and video walkthrough completed; final submission 05 Dec 2026._
 
 ## Detection validation
 
